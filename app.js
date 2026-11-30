@@ -22,7 +22,8 @@
     $("#category-pills").innerHTML = ['Todas',...categories].map((c,i)=>`<button class="pill ${i===0?'active':''}" data-category="${i===0?'all':escapeHTML(c)}">${escapeHTML(c)}</button>`).join("");
   }
   function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-  function renderProducts(){\n    const countLabel=$("#catalog-count");if(countLabel)countLabel.textContent=products.length+" producto"+(products.length===1?"":"s")+" cargado"+(products.length===1?"":"s");
+  function renderProducts(){
+    const countLabel=$("#catalog-count");if(countLabel)countLabel.textContent=products.length+" producto"+(products.length===1?"":"s")+" cargado"+(products.length===1?"":"s");
     let list = products.filter(p => (activeCategory==="all" || p.category===activeCategory) && (p.name+" "+p.description+" "+p.category).toLowerCase().includes(searchTerm));
     const sort = $("#sort-filter").value;
     if(sort==="price-asc") list.sort((a,b)=>(a.prices?.retail??Infinity)-(b.prices?.retail??Infinity));
@@ -59,13 +60,14 @@
     const subtotal=cart.reduce((s,item)=>{const p=products.find(x=>x.id===item.id);const u=p?getUnitPrice(p,item.qty):null;return s+(u==null?0:u*item.qty)},0);
     const shipping=shippingFor(subtotal);
     const msg=`Hola, quiero realizar este pedido en SHUKCOMMERCE:\n\n${lines.join("\n")}\n\nSubtotal: ${money(subtotal)}\nEnvío: ${shipping===0?"Gratis":money(shipping)}\nTotal: ${money(subtotal+shipping)}\n\n¿Me ayudan a confirmar disponibilidad y datos de pago?`;
-    window.open(`https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent(msg)}`,"_blank","noopener");
+    window.open(`https://api.whatsapp.com/send/?phone=5255177238233&text=${encodeURIComponent(msg)}`,"_blank","noopener");
   }
   renderCategories();renderProducts();renderCart();$("#year").textContent=new Date().getFullYear();
   $("#product-grid").addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add)addToCart(add.dataset.add);const details=e.target.closest("[data-details]");if(details){const p=products.find(x=>x.id===details.dataset.details);if(p)openProductDetails(p);}});
   function openProductDetails(p){
     const modal=$("#product-modal"),content=$("#modal-content");
-    content.innerHTML=`<span class="modal-product-kicker">${escapeHTML(p.category||"SHUK SELECTION")} · CALIDAD ${escapeHTML(p.quality||"POR CONFIRMAR")}</span><h2 class="modal-product-title" id="modal-title">${escapeHTML(p.name)}</h2><p class="modal-product-description">${escapeHTML(p.description||"Consulta disponibilidad y detalles con nuestro equipo.")}</p><div class="modal-product-price">${p.prices?.retail!=null?money(p.prices.retail):"Precio por confirmar"}</div><p class="modal-product-note">${escapeHTML(p.priceNote||"Precio y disponibilidad sujetos a confirmación.")}</p><div class="modal-actions"><button class="button button-dark" id="modal-add" type="button">Agregar al carrito ↗</button><a class="button" style="background:#f0f3eb" href="https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent("Hola, quiero información sobre "+p.name)}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>`;
+    const gallery=(p.images||[p.image]).filter(Boolean);
+    content.innerHTML=`${gallery.length?`<img src="${escapeHTML(gallery[0])}" alt="${escapeHTML(p.name)}" style="width:100%;height:240px;object-fit:contain;background:#f4f6f0;border-radius:12px;margin-bottom:20px">`:""}<span class="modal-product-kicker">${escapeHTML(p.category||"SHUK SELECTION")} · CALIDAD ${escapeHTML(p.quality||"POR CONFIRMAR")}</span><h2 class="modal-product-title" id="modal-title">${escapeHTML(p.name)}</h2><p class="modal-product-description">${escapeHTML(p.description||"Consulta disponibilidad y detalles con nuestro equipo.")}</p><div class="modal-product-price">${p.prices?.retail!=null?money(p.prices.retail):"Precio por confirmar"}</div><p class="modal-product-note">${escapeHTML(p.priceNote||"Precio y disponibilidad sujetos a confirmación.")}</p><div class="modal-actions"><button class="button button-dark" id="modal-add" type="button">Agregar al carrito ↗</button><a class="button" style="background:#f0f3eb" href="https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent("Hola, quiero información sobre "+p.name)}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>`;
     $("#modal-add").addEventListener("click",()=>{addToCart(p.id);modal.classList.remove("open");modal.setAttribute("aria-hidden","true")});
     modal.classList.add("open");modal.setAttribute("aria-hidden","false");
   }
