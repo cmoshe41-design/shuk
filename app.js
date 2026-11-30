@@ -80,18 +80,21 @@
   document.querySelectorAll("[data-modal-close]").forEach(el=>el.addEventListener("click",()=>{$("#product-modal").classList.remove("open");$("#product-modal").setAttribute("aria-hidden","true")}));
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);$("#product-modal").classList.remove("open");$("#product-modal").setAttribute("aria-hidden","true");$("#search-overlay").classList.remove("open")}});
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -7% 0px"});
-  document.querySelectorAll(".section:not(#catalogo),.benefit-strip,.wholesale-banner,.vip-section,.contact-band").forEach(el=>{el.classList.add("reveal");revealObserver.observe(el)});
+  document.querySelectorAll(".section:not(#catalogo),.benefit-strip,.wholesale-banner,.vip-section,.contact-band,.bestsellers-block,.category-showcase").forEach(el=>{el.classList.add("reveal");revealObserver.observe(el)});
   const header=$(".site-header");
   const progress=$(".scroll-progress");
   const cursor=$(".shuk-cursor");
+  const scrollOrb=$(".scroll-orb");
   let scrollTick=false;
   window.addEventListener("scroll",()=>{
     header.classList.toggle("scrolled",window.scrollY>12);
     if(!scrollTick){requestAnimationFrame(()=>{
       const max=document.documentElement.scrollHeight-window.innerHeight;
-      if(progress)progress.style.transform="scaleX("+(max>0?window.scrollY/max:0)+")";
+      const ratio=max>0?window.scrollY/max:0;
+      if(progress)progress.style.transform="scaleX("+ratio+")";
+      if(scrollOrb){scrollOrb.style.transform="rotate("+(ratio*720)+"deg) scale("+(1+Math.sin(ratio*Math.PI*8)*.08)+")";scrollOrb.style.background=ratio>.92?"#ff705b":"#d7ff3f";}
       const heroArt=$(".hero-art");
-      if(heroArt && window.innerWidth>760)heroArt.style.transform="translate3d(0,"+(window.scrollY*.09)+"px,0)";
+      if(heroArt && window.innerWidth>760){const heroProgress=Math.min(1,window.scrollY/window.innerHeight);heroArt.style.transform="translate3d(0,"+(window.scrollY*.16)+"px,0) rotate("+( -5+heroProgress*18)+"deg) scale("+(1-heroProgress*.18)+")";}
       scrollTick=false;
     });scrollTick=true;}
   },{passive:true});
