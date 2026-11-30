@@ -69,3 +69,65 @@ body{overflow-x:hidden}
 
 /* El catálogo debe permanecer visible incluso si falla la animación de entrada. */
 #catalogo, #catalogo.reveal { opacity:1 !important; transform:none !important; visibility:visible !important; }
+
+
+/* SHUK VISUAL REFRESH — contraste, limpieza y movimiento ligero */
+:root{
+  --ink:#10152b;
+  --muted:#667085;
+  --line:#e7eaf2;
+  --paper:#ffffff;
+  --soft:#f5f7fb;
+  --lime:#d7ff3f;
+  --accent:#4f46e5;
+  --coral:#ff6b55;
+}
+::selection{background:var(--lime);color:var(--ink)}
+.announcement{background:var(--accent);color:#fff}
+.site-header{border-bottom-color:#e8e9f5}
+.brand i,.section-heading h2 span{color:var(--accent)}
+.desktop-nav a:hover,.footer a:hover{color:var(--accent)}
+.cart-button,.button-dark,.add-button{background:var(--ink)}
+.cart-button span,.button-light,.ticker{background:var(--lime);color:var(--ink)}
+.hero{background:radial-gradient(ellipse at 82% 38%,#dfe0ff 0,transparent 39%),linear-gradient(120deg,#f8f9ff,#eef0ff)}
+.hero h1 em{color:var(--accent)}
+.eyebrow,.product-category,.modal-product-kicker{color:var(--accent)}
+.hero-product{background:radial-gradient(circle,#f0f1ff,#d6d8ff 62%,#b9bcff);box-shadow:0 30px 80px #4f46e533}
+.hero-orbit{border-color:#c9caff}
+.floating-tag{background:var(--coral);color:#fff}
+.benefit-strip b{color:var(--accent)}
+.pill.active,.pill:hover{background:var(--accent);border-color:var(--accent)}
+.product-card{border-color:#e8eaf3;border-radius:16px;box-shadow:0 4px 18px #10152b08}
+.product-card:hover{border-color:#c9c7ff;box-shadow:0 20px 48px #29256c18}
+.product-image,.product-card:hover .product-image{
+  width:100%;height:230px;padding:18px;border:0;border-radius:0;
+  background:linear-gradient(145deg,#fff 0%,#f6f7ff 100%);
+  display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;
+}
+.product-image img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply;padding:5px}
+.product-card:hover .product-image img{transform:scale(1.045)}
+.product-image-button{appearance:none;color:inherit}
+.product-image-button:focus-visible,.product-title-button:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.quality-label{background:var(--lime);color:var(--ink);font-weight:800}
+.image-view-label{position:absolute;right:12px;bottom:12px;padding:8px 10px;border-radius:30px;background:#10152b;color:#fff;font-size:9px;font-weight:800;letter-spacing:.08em;opacity:0;transform:translateY(5px);transition:.2s}
+.product-card:hover .image-view-label,.product-image-button:focus-visible .image-view-label{opacity:1;transform:translateY(0)}
+.product-title-button{padding:0;border:0;background:none;text-align:left;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.product-title-button:hover{color:var(--accent)}
+.add-button:hover{background:var(--accent)}
+.details-button{background:#eeefff;color:var(--accent);font-size:16px}
+.wholesale-banner{background:linear-gradient(115deg,#10152b,#25205b)}
+.wholesale-banner .eyebrow{color:var(--lime)}
+.vip-chip,.vip-tier{background:var(--lime);color:var(--ink)}
+.shipping-free{border-color:var(--accent)!important;background:#f0efff}
+.shipping-free h3{color:var(--accent)}
+.contact-band{background:linear-gradient(110deg,#f0efff,#f7f8ff)}
+.modal-panel{border:1px solid #ececff;box-shadow:0 28px 90px #080b1f33}
+.modal-product-price{color:var(--accent)}
+.toast{background:var(--accent)}
+@media(max-width:650px){
+  .product-image,.product-card:hover .product-image{height:165px;padding:12px}
+  .image-view-label{opacity:1;transform:none;font-size:8px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .image-view-label{transition:none}
+}
