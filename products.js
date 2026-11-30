@@ -998,3 +998,303 @@ window.SHUK_PRODUCTS = [
       "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/funda-diseno-minion.jpg?v=1794468213",
       "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/funda-diseno-control-xbox-negro.jpg?v=1794468213",
       "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/funda-diseno-stitch.jpg?v=1794468213",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/funda-diseno-labubu-cafe.jpg?v=1794468213",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/funda-diseno-batman.jpg?v=1794468213",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/funda-diseno-mario.jpg?v=1794468213"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 139,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "audifonos-con-cable-lightning-calidad-oem",
+    "name": "Audífonos con cable Lightning · calidad OEM",
+    "category": "Audífonos",
+    "description": "Audífonos con cable · conector Lightning Se conectan directo al puerto Lightning del iPhone. No llevan batería, no hay que emparejarlos y no se pierden: los enchufas y suenan. Con qué funcionan Con cualquier iPhone o iPad que traiga entrada Lightning : del iPhone 5 al iPhone 14, y los iPad con ese mismo conector. No sirven en el iPhone 15 o más nuevo , porque ésos ya traen USB-C. Lo que traen Control en el cable. Subes y bajas volumen, pausas y contestas llamadas sin sacar el teléfono. Micrófono",
+    "quality": "OEM",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/MMTN2_37c33ff7-4b40-4d2e-9d35-e601709ef024.jpg?v=1790654606",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/MMTN2_37c33ff7-4b40-4d2e-9d35-e601709ef024.jpg?v=1790654606"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 195,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "audifonos-con-cable-usb-c-calidad-oem",
+    "name": "Audífonos con cable USB-C · calidad OEM",
+    "category": "Audífonos",
+    "description": "Audífonos con cable · conector USB-C Se conectan directo al puerto USB-C. No llevan batería, no hay que emparejarlos y no se pierden: los enchufas y suenan. Con qué funcionan Con todo lo que traiga USB-C : iPhone 15 en adelante, iPad de los recientes, MacBook, y también teléfonos Android y consolas portátiles con ese mismo puerto. No sirven en iPhone 14 o anterior , que llevan Lightning. Lo que traen Control en el cable. Subes y bajas volumen, pausas y contestas llamadas sin sacar el teléfono. M",
+    "quality": "OEM",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/MTJY3_a2025820-affd-4285-8413-262b5ae7a5df.jpg?v=1790654608",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/MTJY3_a2025820-affd-4285-8413-262b5ae7a5df.jpg?v=1790654608"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 195,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "consola-retro-portatil-r36s",
+    "name": "Consola retro portátil R36S · 22,000 juegos",
+    "category": "Consolas",
+    "description": "Consola de videojuegos portátil con 22,000 juegos clásicos. Lista para jugar desde que la sacas de la caja. 22,000 juegos clásicos incluidos Pantalla IPS de alta definición Batería de larga duración Diseño portátil y ligero Funciones de juego, música, video y fotos Disponible en negro, blanco, rojo, morado y azul. Cada consola viene en su caja.",
+    "quality": "Consultar",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/consola.png?v=1794511211",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/consola.png?v=1794511211"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 659,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "telefono-18-pro-max",
+    "name": "Teléfono 18 Pro Max",
+    "category": "Teléfonos",
+    "description": "Teléfono 18 Pro Max Disponible en azul glacial y borgoña . Elige el color antes de agregarlo al carrito. Especificaciones Procesador: 8 núcleos Cortex-A53 de 64 bits Memoria RAM: 16 GB Almacenamiento: 1 TB Pantalla: 720 × 1560 píxeles, 60 Hz Cámara trasera: 12 MP Cámara frontal: 18 MP Batería: 5,500 mAh Devoluciones, cambios y garantía Garantía: 7 días naturales en compras de 1 a 10 unidades, y 15 días naturales en compras de más de 10 unidades, contados a partir de la fecha en que recibes tu pe",
+    "quality": "Consultar",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/telefono-18-pro-max.webp?v=1794514102",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/telefono-18-pro-max.webp?v=1794514102"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 2859,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "bocina-jbl-alexa-con-reloj",
+    "name": "Bocina JBL Alexa con reloj",
+    "category": "Bocinas",
+    "description": "Bocina JBL Alexa con reloj Bocina inteligente con Alexa y pantalla con reloj . Le hablas y te pone música, te dice la hora, el clima o te pone una alarma, sin tocar el teléfono. Cómo se configura Funciona con la aplicación de Amazon Alexa : la descargas en tu celular, agregas la bocina, la conectas a tu wifi y listo. Desde la misma app eliges tu música y ajustas las alarmas. Lo que trae Asistente de voz Alexa Pantalla con reloj para ver la hora Anillo de luz que se enciende cuando le hablas Corr",
+    "quality": "Consultar",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_5125.png?v=1794538778",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_5125.png?v=1794538778"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 339,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "cargador-40w-usb-c-calidad-oem",
+    "name": "Cargador 40 W USB-C · calidad OEM",
+    "category": "Cargadores",
+    "description": "Cargador 40 W USB-C · calidad OEM Adaptador de carga rápida de 40 W con puerto USB-C , en calidad OEM : el de mejor acabado que manejamos. Para qué sirve Carga rápida en iPhone, iPad y AirPods. Los 40 W alcanzan para tabletas, que piden más corriente que un teléfono. Con un cable USB-C a Lightning carga los iPhone del 8 al 14; con un cable USB-C a USB-C, los iPhone 15 en adelante. No incluye cable: es solo el adaptador. Qué incluye Adaptador de corriente de 40 W con puerto USB-C Devoluciones, ca",
+    "quality": "OEM",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/MGKN4.jpg?v=1794544454",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/MGKN4.jpg?v=1794544454"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 309,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "cargador-20w-usb-c-oem",
+    "name": "Cargador 20 W USB-C · calidad OEM",
+    "category": "Cargadores",
+    "description": "Cargador 20 W USB-C · calidad OEM El cubo de carga rápida de 20 W con puerto USB-C , en calidad OEM : el de mejor acabado que manejamos. Para qué sirve Carga rápida en iPhone, iPad y AirPods. Con un cable USB-C a Lightning carga los iPhone del 8 al 14; con un cable USB-C a USB-C, los iPhone 15 en adelante. No incluye cable: es solo el adaptador. Qué incluye Adaptador de corriente de 20 W con puerto USB-C Devoluciones, cambios y garantía Garantía: 7 días naturales en compras de 1 a 10 unidades, y",
+    "quality": "OEM",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/MWVV3.jpg?v=1794544490",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/MWVV3.jpg?v=1794544490"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 309,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "airpods-pro-2-calidad-1-0",
+    "name": "AirPods Pro 2 · calidad 1.0",
+    "category": "Audífonos",
+    "description": "AirPods Pro 2 · calidad 1.0 El formato Pro de segunda generación en nuestra calidad 1.0 , la de entrada. Son audífonos inalámbricos para música, podcasts y llamadas de todos los días, al precio más bajo de la línea. Si buscas mejores materiales y mejor sonido, sube a la calidad 2.0. Lo que traen Se conectan solos: se enlazan al sacarlos del estuche. Control táctil: música y llamadas con un toque en el audífono. iPhone y Android: Bluetooth con iPhone, iPad, Mac y equipos Android. Estuche de carga",
+    "quality": "1.0",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/audifonos-inalambricos-estuche-usbc.png?v=1788921979",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/audifonos-inalambricos-estuche-usbc.png?v=1788921979",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/05bdb214-6ad4-4241-a1a0-8bf5d5e41c8b.jpg?v=1763058679",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/f83d7f48-dbfc-4595-84c8-d82a3bcece5d.jpg?v=1763058679"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 199,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "kit-apple-watch-s11-todo-incluido",
+    "name": "Kit Apple Watch S11 todo incluido · 6 accesorios · calidad 3.0",
+    "category": "Relojes",
+    "description": "Todo en una sola caja de regalo: el smartwatch S11 en calidad 3.0 con los accesorios para cargar tu teléfono y escuchar música. Contenido de la caja (6 piezas): 1 x Smartwatch S11 (calidad 3.0) con su base de carga inalámbrica 1 x Audífonos inalámbricos formato Pro con estuche de carga (calidad 1.0) 1 x Power bank MagSafe 1 x Cargador MagSafe inalámbrico con salida USB-C 1 x Cargador de 35 W 1 x Cable USB-C a Lightning Caja de presentación Reloj S11: haces y contestas llamadas por Bluetooth, con",
+    "quality": "3.0",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_3.jpg?v=1794965858",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_3.jpg?v=1794965858",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_2.jpg?v=1794965857",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_7.jpg?v=1794965858",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_8.jpg?v=1794965858",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56.jpg?v=1794965858",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_9.jpg?v=1794965858",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_5.jpg?v=1794965858",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_4.jpg?v=1794965858"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 759,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "kit-apple-watch-ultra-2-todo-incluido",
+    "name": "Kit Apple Watch Ultra 2 todo incluido · 6 accesorios · calidad 2.0",
+    "category": "Relojes",
+    "description": "Todo en una sola caja de regalo: el smartwatch Ultra 2 en calidad 2.0 con los accesorios para cargar tu teléfono y escuchar música. Contenido de la caja (6 piezas): 1 x Smartwatch Ultra 2 (calidad 2.0) con su base de carga inalámbrica 1 x Audífonos inalámbricos formato Pro con estuche de carga (calidad 1.0) 1 x Power bank MagSafe (calidad 2.0) 1 x Cargador MagSafe inalámbrico (calidad 2.0) 1 x Cargador de 35 W (calidad 2.0) 1 x Cable USB-C a Lightning (calidad 2.0) Caja de presentación Reloj Ult",
+    "quality": "2.0",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_14.jpg?v=1794966037",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_14.jpg?v=1794966037",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_12.jpg?v=1794966036",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_15.jpg?v=1794966037",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_10.jpg?v=1794966035",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_11.jpg?v=1794966036",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_13.jpg?v=1794966036",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_9.jpg?v=1794965858",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/PHOTO-2025-10-20-17-27-56_5.jpg?v=1794965858"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 609,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "power-bank-sam-10w",
+    "name": "Power Bank Samsung 10W · 10,000 mAh · calidad OEM",
+    "category": "Power banks",
+    "description": "Power Bank Samsung 10W · calidad OEM Batería portátil delgada y ligera, con acabado mate y puertos USB-C y USB-A. Cabe en cualquier bolsillo. Beneficios Puertos USB-C y USB-A: carga dos dispositivos a la vez, con cable USB-C o con el USB normal. Indicador de carga LED para saber cuánta batería le queda. Incluye cable de carga. Diseño delgado con esquinas redondeadas, cómodo de llevar. Devoluciones, cambios y garantía Garantía: 7 días naturales en compras de 1 a 10 unidades, y 15 días naturales e",
+    "quality": "OEM",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6282.jpg?v=1795663358",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6282.jpg?v=1795663358",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/escala-power-bank-sam-10w.png?v=1795665580",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6283.jpg?v=1795663358",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6284.jpg?v=1795663358",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6285.jpg?v=1795663358"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 279,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "battery-pack-u1200-inalambrica",
+    "name": "Battery Pack Samsung U1200 inalámbrica · 10,000 mAh · calidad OEM",
+    "category": "Power banks",
+    "description": "Battery Pack Samsung U1200 inalámbrica · calidad OEM Batería portátil de 10,000 mAh con carga inalámbrica: pon encima tu teléfono, audífonos o reloj compatibles con carga inalámbrica y empieza a cargar sin cables. Beneficios Carga inalámbrica en la superficie para equipos compatibles. 10,000 mAh de capacidad. Puertos USB-A y USB-C para cargar también con cable. Indicador LED de nivel de batería. Incluye cable de carga. Devoluciones, cambios y garantía Garantía: 7 días naturales en compras de 1 a",
+    "quality": "OEM",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6274.jpg?v=1795663264",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6274.jpg?v=1795663264",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/escala-battery-pack-u1200.png?v=1795665580",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6275.jpg?v=1795663264",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6276.jpg?v=1795663264",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6277.jpg?v=1795663264"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 375,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "power-bank-1hora-gar-158",
+    "name": "Power Bank 1HORA GAR 158 · 20,000 mAh",
+    "category": "Power banks",
+    "description": "Power Bank 1HORA GAR 158 Batería portátil original 1HORA de 20,000 mAh con carga rápida de 22.5 W, pantalla digital y linterna. Ideal para viajes, trabajo y emergencias. Beneficios 20,000 mAh de gran capacidad para varias cargas completas. Carga rápida de 22.5 W por USB-C. Carga 3 dispositivos a la vez. Pantalla digital que muestra el porcentaje exacto de batería. Linterna integrada e incluye cable USB-C de 3A. Protección contra cortocircuito, sobrecalentamiento y sobrecarga. Devoluciones, cambi",
+    "quality": "Consultar",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6260.jpg?v=1795662967",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6260.jpg?v=1795662967",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/escala-power-bank-1hora-gar-158.png?v=1795665581",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6262.jpg?v=1795662967",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6264.jpg?v=1795662967",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6273.jpg?v=1795663059"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 449,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "power-bank-1hora-gar-201",
+    "name": "Power Bank 1HORA GAR 201 · 20,000 mAh",
+    "category": "Power banks",
+    "description": "Power Bank 1HORA GAR 201 Batería portátil original 1HORA de 20,000 mAh y 22.5 W con cable USB-C integrado, así que nunca se te olvida el cable. Beneficios Dos cables: uno USB-C integrado y otro USB-A a USB-C de 30 cm incluido. 20,000 mAh y salida de 22.5 W para carga rápida. Carga pass-through: recarga la batería y tu teléfono al mismo tiempo (entrada de 18 W). Tres puertos: dos USB-C de entrada y salida, y un USB-A de salida. Pantalla digital con porcentaje de batería. Mide 14.4 × 7.2 × 2.9 cm ",
+    "quality": "Consultar",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6266.jpg?v=1795663060",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6266.jpg?v=1795663060",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/escala-power-bank-1hora-gar-201.png?v=1795665581",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6268.jpg?v=1795663060",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6269.jpg?v=1795663060",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6271.jpg?v=1795663059",
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6272.jpg?v=1795663059"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 439,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  },
+  {
+    "id": "localizador-bluetooth-compatible-con-buscar-iphone",
+    "name": "AirTag Localizador Bluetooth compatible con Buscar (iPhone)",
+    "category": "Localizadores",
+    "description": "Localizador Bluetooth para no volver a perder tus llaves, mochila, cartera o maleta. Se vincula con la app Buscar de tu iPhone para ver su ubicación en el mapa y hacerlo sonar cuando lo necesites. Compatible con la app Buscar en iPhone Ubicación en el mapa y alerta de sonido Diseño compacto y ligero, ideal para llaves, mochilas y equipaje Cada pieza pasa revisión de calidad antes de enviarse",
+    "quality": "Consultar",
+    "image": "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6425.png?v=1795825058",
+    "images": [
+      "https://cdn.shopify.com/s/files/1/0780/9964/4642/files/IMG_6425.png?v=1795825058"
+    ],
+    "available": true,
+    "prices": {
+      "retail": 299,
+      "tiers": {}
+    },
+    "priceNote": "Precio SHUKCOMMERCE calculado con $60 MXN sobre el precio publicado en el CSV. Mayoreo y VIP: solicitar cotización."
+  }
+];
