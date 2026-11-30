@@ -60,7 +60,7 @@
     const subtotal=cart.reduce((s,item)=>{const p=products.find(x=>x.id===item.id);const u=p?getUnitPrice(p,item.qty):null;return s+(u==null?0:u*item.qty)},0);
     const shipping=shippingFor(subtotal);
     const msg=`Hola, quiero realizar este pedido en SHUKCOMMERCE:\n\n${lines.join("\n")}\n\nSubtotal: ${money(subtotal)}\nEnvío: ${shipping===0?"Gratis":money(shipping)}\nTotal: ${money(subtotal+shipping)}\n\n¿Me ayudan a confirmar disponibilidad y datos de pago?`;
-    window.open(`https://api.whatsapp.com/send/?phone=5255177238233&text=${encodeURIComponent(msg)}`,"_blank","noopener");
+    window.open(`https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent(msg)}`,"_blank","noopener");
   }
   renderCategories();renderProducts();renderCart();$("#year").textContent=new Date().getFullYear();
   $("#product-grid").addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add)addToCart(add.dataset.add);const details=e.target.closest("[data-details]");if(details){const p=products.find(x=>x.id===details.dataset.details);if(p)openProductDetails(p);}});
