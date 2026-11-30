@@ -8,7 +8,7 @@
   let toastTimer;
 
   const grid = $("#product-grid");
-  const categories = [...new Set(products.map(p => p.category).filter(Boolean))];
+  const featuredIds = ["airpods-pro2","apple-watch-series-10","airpods-4-con-cancelacion-activa-de-ruido-menudeo","audifonos-inalambricos-over-ear-con-cancelacion-activa-de-ruido"];
 
   function getUnitPrice(product, qty=1, vip=false) {
     if (vip && Number.isFinite(product.prices?.vip)) return product.prices.vip;
@@ -17,24 +17,29 @@
     if (thresholds.length) return tiers[thresholds[0]];
     return product.prices?.retail ?? null;
   }
-  function renderCategories(){
-    $("#category-filter").innerHTML = '<option value="all">Todas las categorías</option>' + categories.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
-    $("#category-pills").innerHTML = ['Todas',...categories].map((c,i)=>`<button class="pill ${i===0?'active':''}" data-category="${i===0?'all':escapeHTML(c)}">${escapeHTML(c)}</button>`).join("");
-  }
   function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function productTile(p, featured=false){
+    return `<button class="showcase-tile ${featured?"featured-tile":""}" type="button" data-details="${escapeHTML(p.id)}" aria-label="Ver ${escapeHTML(p.name)}">
+      <span class="tile-image">${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy">`:`<span class="image-placeholder">SHUK.</span>`}</span>
+      <span class="tile-title">${escapeHTML(p.name)}</span>
+      ${featured?`<span class="tile-spark">✳</span>`:""}
+    </button>`;
+  }
+  function renderCategories(){}
   function renderProducts(){
-    const countLabel=$("#catalog-count");if(countLabel)countLabel.textContent=products.length+" producto"+(products.length===1?"":"s")+" cargado"+(products.length===1?"":"s");
-    let list = products.filter(p => (activeCategory==="all" || p.category===activeCategory) && (p.name+" "+p.description+" "+p.category).toLowerCase().includes(searchTerm));
-    const sort = $("#sort-filter").value;
-    if(sort==="price-asc") list.sort((a,b)=>(a.prices?.retail??Infinity)-(b.prices?.retail??Infinity));
-    if(sort==="price-desc") list.sort((a,b)=>(b.prices?.retail??0)-(a.prices?.retail??0));
-    if(sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name,"es"));
-    grid.innerHTML = list.length ? list.map(p=>`<article class="product-card">
-      <button class="product-image product-image-button" type="button" data-details="${escapeHTML(p.id)}" aria-label="Ver detalles de ${escapeHTML(p.name)}">${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy">`:`<span class="image-placeholder">SHUK.</span>`}<span class="quality-label">${escapeHTML(p.quality||"PRODUCTO")}</span><span class="image-view-label">VER DETALLES ↗</span></button>
-      <div class="product-info"><span class="product-category">${escapeHTML(p.category||"Catálogo")}</span><h3><button class="product-title-button" type="button" data-details="${escapeHTML(p.id)}">${escapeHTML(p.name)}</button></h3><p class="product-desc">${escapeHTML(p.description||"Consulta disponibilidad y detalles.")}</p>
-      <div class="product-price">${p.prices?.retail!=null?money(p.prices.retail):"Cotizar"}</div><div class="price-caption">Precio por unidad · menudeo</div>
-      <div class="product-actions"><button class="add-button" data-add="${escapeHTML(p.id)}" ${p.available===false?"disabled":""}>${p.available===false?"Agotado":"Agregar al carrito"}</button><button class="details-button" data-details="${escapeHTML(p.id)}" aria-label="Ver detalles">↗</button></div></div></article>`).join("") : '<div class="empty-state">No encontramos productos con esos filtros. Prueba otra búsqueda.</div>';
-    $("#catalog-note").textContent = products.length ? "Los precios y existencias deben confirmarse antes de realizar el pedido." : "El catálogo aún no se ha cargado. Agrega los productos reales en products.js.";
+    const countLabel=$("#catalog-count");
+    if(countLabel)countLabel.textContent=products.length+" productos";
+    const list=products.filter(p=>(p.name+" "+p.description+" "+p.category).toLowerCase().includes(searchTerm));
+    if(!list.length){grid.innerHTML='<div class="empty-state">No encontramos productos con esa búsqueda.</div>';return;}
+    const featured=featuredIds.map(id=>products.find(p=>p.id===id)).filter(p=>p && list.includes(p));
+    const groups=[...new Set(list.map(p=>p.category||"Otros"))];
+    const spotlight=searchTerm?"":`<section class="bestsellers-block"><div class="bestsellers-heading"><div><span class="section-kicker">LOS FAVORITOS DE SHUK</span><h2>Más vendidos<span>.*</span></h2><p>Una selección destacada para empezar a explorar.</p></div><span class="explosion-mark">✳</span></div><div class="bestsellers-grid">${featured.map(p=>productTile(p,true)).join("")}</div></section>`;
+    const categoryMarkup=groups.map(category=>{
+      const items=list.filter(p=>(p.category||"Otros")===category);
+      return `<section class="category-showcase"><div class="category-showcase-heading"><h2>${escapeHTML(category)}</h2><span>${items.length} ${items.length===1?"PRODUCTO":"PRODUCTOS"}</span></div><div class="category-showcase-grid">${items.map(p=>productTile(p)).join("")}</div></section>`;
+    }).join("");
+    grid.innerHTML=spotlight+categoryMarkup;
+    $("#catalog-note").textContent="Toca cualquier producto para ver su descripción, calidad, precio y opciones de compra.";
   }
   function saveCart(){localStorage.setItem("shuk-cart",JSON.stringify(cart));renderCart();}
   function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const row=cart.find(x=>x.id===id);if(row)row.qty++;else cart.push({id,qty:1});saveCart();showToast("Producto agregado al carrito");}
@@ -62,9 +67,9 @@
     const msg=`Hola, quiero realizar este pedido en SHUKCOMMERCE:\n\n${lines.join("\n")}\n\nSubtotal: ${money(subtotal)}\nEnvío: ${shipping===0?"Gratis":money(shipping)}\nTotal: ${money(subtotal+shipping)}\n\n¿Me ayudan a confirmar disponibilidad y datos de pago?`;
     window.open(`https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent(msg)}`,"_blank","noopener");
   }
-  renderCategories();renderProducts();renderCart();$("#year").textContent=new Date().getFullYear();
+  renderProducts();renderCart();$("#year").textContent=new Date().getFullYear();
   if (!products.length) { grid.innerHTML = '<div class="empty-state">No se pudo cargar el catálogo. Recarga la página en unos segundos.</div>'; }
-  $("#product-grid").addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add)addToCart(add.dataset.add);const details=e.target.closest("[data-details]");if(details){const p=products.find(x=>x.id===details.dataset.details);if(p)openProductDetails(p);}});
+  $("#product-grid").addEventListener("click",e=>{const details=e.target.closest("[data-details]");if(details){const p=products.find(x=>x.id===details.dataset.details);if(p)openProductDetails(p);}});
   function openProductDetails(p){
     const modal=$("#product-modal"),content=$("#modal-content");
     const gallery=(p.images||[p.image]).filter(Boolean);
@@ -78,10 +83,7 @@
   document.querySelectorAll(".section:not(#catalogo),.benefit-strip,.wholesale-banner,.vip-section,.contact-band").forEach(el=>{el.classList.add("reveal");revealObserver.observe(el)});
   const header=$(".site-header");window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>12),{passive:true});
 
-  $("#category-pills").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x===b));$("#category-filter").value=activeCategory;renderProducts();});
-  $("#category-filter").addEventListener("change",e=>{activeCategory=e.target.value;document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.category===activeCategory));renderProducts();});
   $("#search-input").addEventListener("input",e=>{searchTerm=e.target.value.toLowerCase().trim();renderProducts();});
-  $("#sort-filter").addEventListener("change",renderProducts);
   $("#cart-items").addEventListener("click",e=>{const q=e.target.closest("[data-qty]");if(q)changeQty(q.dataset.qty,Number(q.dataset.delta));const r=e.target.closest("[data-remove]");if(r)removeItem(r.dataset.remove);});
   $("#cart-open").addEventListener("click",()=>openCart(true));$("#cart-close").addEventListener("click",()=>openCart(false));$("#cart-x").addEventListener("click",()=>openCart(false));$("#checkout-button").addEventListener("click",checkout);
   $("#search-toggle").addEventListener("click",()=>{$("#search-overlay").classList.add("open");$("#search-overlay").setAttribute("aria-hidden","false");$("#overlay-search").focus();});
