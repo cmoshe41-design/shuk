@@ -73,15 +73,35 @@
   function openProductDetails(p){
     const modal=$("#product-modal"),content=$("#modal-content");
     const gallery=(p.images||[p.image]).filter(Boolean);
-    content.innerHTML=`${gallery.length?`<img src="${escapeHTML(gallery[0])}" alt="${escapeHTML(p.name)}" style="width:100%;height:240px;object-fit:contain;background:#f4f6f0;border-radius:12px;margin-bottom:20px">`:""}<span class="modal-product-kicker">${escapeHTML(p.category||"SHUK SELECTION")} · CALIDAD ${escapeHTML(p.quality||"POR CONFIRMAR")}</span><h2 class="modal-product-title" id="modal-title">${escapeHTML(p.name)}</h2><p class="modal-product-description">${escapeHTML(p.description||"Consulta disponibilidad y detalles con nuestro equipo.")}</p><div class="modal-product-price">${p.prices?.retail!=null?money(p.prices.retail):"Precio por confirmar"}</div><p class="modal-product-note">${escapeHTML(p.priceNote||"Precio y disponibilidad sujetos a confirmación.")}</p><div class="modal-actions"><button class="button button-dark" id="modal-add" type="button">Agregar al carrito ↗</button><a class="button" style="background:#f0f3eb" href="https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent("Hola, quiero información sobre "+p.name)}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>`;
+    content.innerHTML=`${gallery.length?`<img src="${escapeHTML(gallery[0])}" alt="${escapeHTML(p.name)}" class="modal-main-image">`:""}<span class="modal-product-kicker">${escapeHTML(p.category||"SHUK SELECTION")} · CALIDAD ${escapeHTML(p.quality||"POR CONFIRMAR")}</span><h2 class="modal-product-title" id="modal-title">${escapeHTML(p.name)}</h2><p class="modal-product-description">${escapeHTML(p.description||"Consulta disponibilidad y detalles con nuestro equipo.")}</p><div class="modal-product-price">${p.prices?.retail!=null?money(p.prices.retail):"Precio por confirmar"}</div><p class="modal-product-note">${escapeHTML(p.priceNote||"Precio y disponibilidad sujetos a confirmación.")}</p><div class="modal-actions"><button class="button button-dark" id="modal-add" type="button">Agregar al carrito ↗</button><a class="button" style="background:#f0f3eb" href="https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent("Hola, quiero información sobre "+p.name)}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>`;
     $("#modal-add").addEventListener("click",()=>{addToCart(p.id);modal.classList.remove("open");modal.setAttribute("aria-hidden","true")});
     modal.classList.add("open");modal.setAttribute("aria-hidden","false");
   }
   document.querySelectorAll("[data-modal-close]").forEach(el=>el.addEventListener("click",()=>{$("#product-modal").classList.remove("open");$("#product-modal").setAttribute("aria-hidden","true")}));
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);$("#product-modal").classList.remove("open");$("#product-modal").setAttribute("aria-hidden","true");$("#search-overlay").classList.remove("open")}});
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -7% 0px"});
   document.querySelectorAll(".section:not(#catalogo),.benefit-strip,.wholesale-banner,.vip-section,.contact-band").forEach(el=>{el.classList.add("reveal");revealObserver.observe(el)});
-  const header=$(".site-header");window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>12),{passive:true});
+  const header=$(".site-header");
+  const progress=$(".scroll-progress");
+  const cursor=$(".shuk-cursor");
+  let scrollTick=false;
+  window.addEventListener("scroll",()=>{
+    header.classList.toggle("scrolled",window.scrollY>12);
+    if(!scrollTick){requestAnimationFrame(()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      if(progress)progress.style.transform="scaleX("+(max>0?window.scrollY/max:0)+")";
+      const heroArt=$(".hero-art");
+      if(heroArt && window.innerWidth>760)heroArt.style.transform="translate3d(0,"+(window.scrollY*.09)+"px,0)";
+      scrollTick=false;
+    });scrollTick=true;}
+  },{passive:true});
+  if(cursor && window.matchMedia("(pointer:fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.body.classList.add("has-custom-cursor");
+    window.addEventListener("pointermove",e=>{cursor.style.left=e.clientX+"px";cursor.style.top=e.clientY+"px";},{passive:true});
+    document.addEventListener("pointerover",e=>{if(e.target.closest("a,button,[role=button],input"))cursor.classList.add("is-hover");else cursor.classList.remove("is-hover");});
+    document.addEventListener("pointerdown",()=>cursor.classList.add("is-down"));
+    document.addEventListener("pointerup",()=>cursor.classList.remove("is-down"));
+  } else if(cursor) cursor.remove();
 
   $("#search-input").addEventListener("input",e=>{searchTerm=e.target.value.toLowerCase().trim();renderProducts();});
   $("#cart-items").addEventListener("click",e=>{const q=e.target.closest("[data-qty]");if(q)changeQty(q.dataset.qty,Number(q.dataset.delta));const r=e.target.closest("[data-remove]");if(r)removeItem(r.dataset.remove);});
