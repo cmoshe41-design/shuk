@@ -38,20 +38,20 @@
         <div class="hero-actions"><a class="button button-dark" href="#catalogo">Explorar catálogo <span>↗</span></a><a class="text-link" href="#vip">Conocer VIP</a></div>
         <div class="hero-proof"><span>✓ Precios por cantidad</span><span>✓ Atención por WhatsApp</span></div>
       </div>
-      <div class="hero-art">
+      <div class="hero-art hero-motion">
         <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
         <div class="hero-product"><div class="product-glow"></div><div class="earbud-case"><div class="case-light"></div><div class="bud bud-left"></div><div class="bud bud-right"></div></div><span class="floating-tag">SMART<br>SHOPPING</span></div>
-        <div class="hero-caption">SHUKCOMMERCE / 2026</div>
+        <div class="hero-caption">SHUKCOMMERCE / 2026</div><div class="motion-note"><span class="motion-dot"></span> DESCUBRE · COMPARA · CRECE</div>
       </div>
     </section>
 
-    <section class="benefit-strip">
+    <div class="ticker" aria-label="Beneficios SHUKCOMMERCE"><div class="ticker-track"><span>TECNOLOGÍA PARA TODOS</span><i>✳</i><span>PRECIOS POR VOLUMEN</span><i>✳</i><span>COMPRA INTELIGENTE</span><i>✳</i><span>ATENCIÓN PERSONALIZADA</span><i>✳</i><span>TECNOLOGÍA PARA TODOS</span><i>✳</i><span>PRECIOS POR VOLUMEN</span><i>✳</i></div></div>\n    <section class="benefit-strip">
       <div><b>01</b><span>Compra desde 1 pieza</span></div><div><b>02</b><span>Escalones de mayoreo</span></div><div><b>03</b><span>Precio VIP desde una unidad</span></div><div><b>04</b><span>Envíos calculados al instante</span></div>
     </section>
 
     <section class="section catalog-section" id="catalogo">
       <div class="section-heading"><div><p class="eyebrow">ENCUENTRA LO QUE BUSCAS</p><h2>Explora el catálogo<span>.</span></h2></div><p>Productos seleccionados para comprar, usar o revender.</p></div>
-      <div class="catalog-tools">
+      <div class="catalog-intro"><span class="live-indicator"></span><span>EXPLORA LA SELECCIÓN SHUK</span><span class="catalog-count" id="catalog-count">Catálogo en actualización</span></div><div class="catalog-tools">
         <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar productos..." aria-label="Buscar productos"></label>
         <select id="category-filter" aria-label="Filtrar por categoría"><option value="all">Todas las categorías</option></select>
         <select id="sort-filter" aria-label="Ordenar productos"><option value="featured">Destacados</option><option value="price-asc">Precio: menor a mayor</option><option value="price-desc">Precio: mayor a menor</option><option value="name">Nombre A-Z</option></select>
@@ -85,6 +85,6 @@
 
   <div class="search-overlay" id="search-overlay" aria-hidden="true"><div class="search-panel"><button class="close-button" id="search-close" aria-label="Cerrar">×</button><p class="eyebrow">BUSCAR EN SHUKCOMMERCE</p><input id="overlay-search" type="search" placeholder="¿Qué estás buscando?"></div></div>
   <div class="cart-overlay" id="cart-overlay" aria-hidden="true"><button class="overlay-backdrop" id="cart-close" aria-label="Cerrar carrito"></button><aside class="cart-drawer"><div class="cart-head"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Carrito <span id="drawer-count">(0)</span></h2></div><button class="close-button" id="cart-x" aria-label="Cerrar">×</button></div><div id="cart-items" class="cart-items"></div><div class="cart-summary"><div class="shipping-progress"><p id="shipping-message">Agrega productos para calcular tu envío.</p><div class="progress-track"><span id="shipping-progress-bar"></span></div></div><div class="summary-line"><span>Subtotal</span><b id="cart-subtotal">$0</b></div><div class="summary-line"><span>Envío</span><b id="cart-shipping">$0</b></div><div class="summary-line total-line"><span>Total</span><b id="cart-total">$0</b></div><button class="button button-dark checkout-button" id="checkout-button">Finalizar por WhatsApp ↗</button><small>El pedido se confirma directamente con el equipo.</small></div></aside></div>
-  <div class="toast" id="toast" role="status"></div>
+  <div class="product-modal" id="product-modal" aria-hidden="true"><button class="modal-backdrop" data-modal-close aria-label="Cerrar"></button><section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="close-button modal-close" data-modal-close aria-label="Cerrar">×</button><div id="modal-content"></div></section></div>\n  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
