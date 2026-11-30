@@ -1,3 +1,12 @@
 User-agent: *
 Allow: /
-Sitemap: https://TU-DOMINIO.vercel.app/sitemap.xml
+
+# Permitir resultados de búsqueda de ChatGPT
+User-agent: OAI-SearchBot
+Allow: /
+
+# No autorizar el rastreo destinado al entrenamiento de modelos
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://shukcommerce.vercel.app/sitemap.xml
