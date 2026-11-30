@@ -22,7 +22,7 @@
     $("#category-pills").innerHTML = ['Todas',...categories].map((c,i)=>`<button class="pill ${i===0?'active':''}" data-category="${i===0?'all':escapeHTML(c)}">${escapeHTML(c)}</button>`).join("");
   }
   function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-  function renderProducts(){
+  function renderProducts(){\n    const countLabel=$("#catalog-count");if(countLabel)countLabel.textContent=products.length+" producto"+(products.length===1?"":"s")+" cargado"+(products.length===1?"":"s");
     let list = products.filter(p => (activeCategory==="all" || p.category===activeCategory) && (p.name+" "+p.description+" "+p.category).toLowerCase().includes(searchTerm));
     const sort = $("#sort-filter").value;
     if(sort==="price-asc") list.sort((a,b)=>(a.prices?.retail??Infinity)-(b.prices?.retail??Infinity));
@@ -62,7 +62,19 @@
     window.open(`https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent(msg)}`,"_blank","noopener");
   }
   renderCategories();renderProducts();renderCart();$("#year").textContent=new Date().getFullYear();
-  $("#product-grid").addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add)addToCart(add.dataset.add);const details=e.target.closest("[data-details]");if(details){const p=products.find(x=>x.id===details.dataset.details);if(p)showToast(p.priceNote||p.description||p.name);}});
+  $("#product-grid").addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add)addToCart(add.dataset.add);const details=e.target.closest("[data-details]");if(details){const p=products.find(x=>x.id===details.dataset.details);if(p)openProductDetails(p);}});
+  function openProductDetails(p){
+    const modal=$("#product-modal"),content=$("#modal-content");
+    content.innerHTML=`<span class="modal-product-kicker">${escapeHTML(p.category||"SHUK SELECTION")} · CALIDAD ${escapeHTML(p.quality||"POR CONFIRMAR")}</span><h2 class="modal-product-title" id="modal-title">${escapeHTML(p.name)}</h2><p class="modal-product-description">${escapeHTML(p.description||"Consulta disponibilidad y detalles con nuestro equipo.")}</p><div class="modal-product-price">${p.prices?.retail!=null?money(p.prices.retail):"Precio por confirmar"}</div><p class="modal-product-note">${escapeHTML(p.priceNote||"Precio y disponibilidad sujetos a confirmación.")}</p><div class="modal-actions"><button class="button button-dark" id="modal-add" type="button">Agregar al carrito ↗</button><a class="button" style="background:#f0f3eb" href="https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent("Hola, quiero información sobre "+p.name)}" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>`;
+    $("#modal-add").addEventListener("click",()=>{addToCart(p.id);modal.classList.remove("open");modal.setAttribute("aria-hidden","true")});
+    modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  }
+  document.querySelectorAll("[data-modal-close]").forEach(el=>el.addEventListener("click",()=>{$("#product-modal").classList.remove("open");$("#product-modal").setAttribute("aria-hidden","true")}));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);$("#product-modal").classList.remove("open");$("#product-modal").setAttribute("aria-hidden","true");$("#search-overlay").classList.remove("open")}});
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});
+  document.querySelectorAll(".section,.benefit-strip,.wholesale-banner,.vip-section,.contact-band").forEach(el=>{el.classList.add("reveal");revealObserver.observe(el)});
+  const header=$(".site-header");window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>12),{passive:true});
+
   $("#category-pills").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x===b));$("#category-filter").value=activeCategory;renderProducts();});
   $("#category-filter").addEventListener("change",e=>{activeCategory=e.target.value;document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x.dataset.category===activeCategory));renderProducts();});
   $("#search-input").addEventListener("input",e=>{searchTerm=e.target.value.toLowerCase().trim();renderProducts();});
