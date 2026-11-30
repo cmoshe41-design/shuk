@@ -2,7 +2,7 @@
   const products = Array.isArray(window.SHUK_PRODUCTS) ? window.SHUK_PRODUCTS : [];
   const $ = (s) => document.querySelector(s);
   const money = (n) => new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(n);
-  let cart = JSON.parse(localStorage.getItem("shuk-cart") || "[]");
+  let cart = []; try { const saved = JSON.parse(localStorage.getItem("shuk-cart") || "[]"); cart = Array.isArray(saved) ? saved : []; } catch (_) { cart = []; }
   let activeCategory = "all";
   let searchTerm = "";
   let toastTimer;
@@ -63,6 +63,7 @@
     window.open(`https://api.whatsapp.com/send/?phone=525517723823&text=${encodeURIComponent(msg)}`,"_blank","noopener");
   }
   renderCategories();renderProducts();renderCart();$("#year").textContent=new Date().getFullYear();
+  if (!products.length) { grid.innerHTML = '<div class="empty-state">No se pudo cargar el catálogo. Recarga la página en unos segundos.</div>'; }
   $("#product-grid").addEventListener("click",e=>{const add=e.target.closest("[data-add]");if(add)addToCart(add.dataset.add);const details=e.target.closest("[data-details]");if(details){const p=products.find(x=>x.id===details.dataset.details);if(p)openProductDetails(p);}});
   function openProductDetails(p){
     const modal=$("#product-modal"),content=$("#modal-content");
@@ -74,7 +75,7 @@
   document.querySelectorAll("[data-modal-close]").forEach(el=>el.addEventListener("click",()=>{$("#product-modal").classList.remove("open");$("#product-modal").setAttribute("aria-hidden","true")}));
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){openCart(false);$("#product-modal").classList.remove("open");$("#product-modal").setAttribute("aria-hidden","true");$("#search-overlay").classList.remove("open")}});
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});
-  document.querySelectorAll(".section,.benefit-strip,.wholesale-banner,.vip-section,.contact-band").forEach(el=>{el.classList.add("reveal");revealObserver.observe(el)});
+  document.querySelectorAll(".section:not(#catalogo),.benefit-strip,.wholesale-banner,.vip-section,.contact-band").forEach(el=>{el.classList.add("reveal");revealObserver.observe(el)});
   const header=$(".site-header");window.addEventListener("scroll",()=>header.classList.toggle("scrolled",window.scrollY>12),{passive:true});
 
   $("#category-pills").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;document.querySelectorAll(".pill").forEach(x=>x.classList.toggle("active",x===b));$("#category-filter").value=activeCategory;renderProducts();});
