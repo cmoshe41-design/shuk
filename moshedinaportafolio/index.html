@@ -24,6 +24,15 @@
 .hero h1{animation:floatIn 1s cubic-bezier(.2,.8,.2,1) both}.hero-bottom{animation:floatIn 1s .2s both}.ticker span{will-change:transform}.project{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .5s}.project:hover{transform:translateY(-8px)}.reveal.visible{animation:floatIn .75s cubic-bezier(.2,.8,.2,1) both}
 @media(prefers-reduced-motion:reduce){.reveal.visible,.hero h1,.hero-bottom{animation:none!important}}
 
+
+/* Image presentation: always fully visible, centered, never covered */
+.preview{height:clamp(260px,34vw,470px);display:flex!important;align-items:center;justify-content:center;background:#111!important;overflow:hidden}
+.preview img{display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center center!important;transform:none!important;filter:none!important;opacity:1!important;visibility:visible!important}
+.project:hover .preview img{transform:none!important;filter:none!important}
+.preview:before,.preview:after{display:none!important;content:none!important}
+.preview-label{display:none!important}
+@media(max-width:720px){.preview{height:auto!important;aspect-ratio:4/3}.preview img{object-fit:contain!important}}
+
 </style></head>
 <body><div class="progress" id="progress"></div>
 <header class="nav"><a class="brand" href="#top">MOSHE<span>DINA®</span></a><nav class="navlinks"><a href="#work">WORK</a><a href="#growth">GROWTH</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a></nav><a class="contact-link" href="#contact">LET'S TALK ↗</a></header>
