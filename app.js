@@ -1,4 +1,5 @@
-(() => {
+(async () => {
+  if (window.SHUK_PRODUCTS_READY) await window.SHUK_PRODUCTS_READY;
   const products = Array.isArray(window.SHUK_PRODUCTS) ? window.SHUK_PRODUCTS : [];
   const $ = (s) => document.querySelector(s);
   const money = (n) => new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(n);
